@@ -1,0 +1,413 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "FIECfy API - Clone do Spotify",
+  "dateExported": "2026-12-06T20:05:00.000Z",
+  "version": "1.2",
+  "folders": [
+    {
+      "_id": "fld-auth",
+      "name": "1. Autenticação e Perfil (Sanctum)"
+    },
+    {
+      "_id": "fld-artistas",
+      "name": "2. Artistas (CRUD)"
+    },
+    {
+      "_id": "fld-albuns",
+      "name": "3. Álbuns (CRUD + Upload)"
+    },
+    {
+      "_id": "fld-musicas",
+      "name": "4. Músicas (CRUD + Upload MP3)"
+    },
+    {
+      "_id": "fld-playlists",
+      "name": "5. Playlists e Pivô N:M"
+    },
+    {
+      "_id": "fld-deezer",
+      "name": "6. Integração Deezer"
+    }
+  ],
+  "requests": [
+    {
+      "_id": "req-register",
+      "colId": "fiecfy-col",
+      "containerId": "fld-auth",
+      "name": "Registrar Usuário (Dispara E-mail Mailtrap)",
+      "url": "{{base_url}}/api/register",
+      "method": "POST",
+      "headers": [{ "name": "Accept", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Novo Usuário\",\n  \"email\": \"novo@fiecfy.com\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\"\n}"
+      }
+    },
+    {
+      "_id": "req-login",
+      "colId": "fiecfy-col",
+      "containerId": "fld-auth",
+      "name": "Login (Gera Bearer Token)",
+      "url": "{{base_url}}/api/login",
+      "method": "POST",
+      "headers": [{ "name": "Accept", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"aluno@fiecfy.com\",\n  \"password\": \"123456\"\n}"
+      }
+    },
+    {
+      "_id": "req-me",
+      "colId": "fiecfy-col",
+      "containerId": "fld-auth",
+      "name": "Perfil Autenticado (/me)",
+      "url": "{{base_url}}/api/me",
+      "method": "GET",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ]
+    },
+    {
+      "_id": "req-perfil-foto",
+      "colId": "fiecfy-col",
+      "containerId": "fld-auth",
+      "name": "Atualizar Nome/Foto de Perfil (Upload)",
+      "url": "{{base_url}}/api/perfil/foto",
+      "method": "POST",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ],
+      "body": {
+        "type": "formdata",
+        "form": [{ "name": "name", "value": "Aluno FIECfy" }],
+        "files": [{ "name": "avatar", "value": "" }]
+      }
+    },
+    {
+      "_id": "req-logout",
+      "colId": "fiecfy-col",
+      "containerId": "fld-auth",
+      "name": "Logout (Revogar Token)",
+      "url": "{{base_url}}/api/logout",
+      "method": "POST",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ]
+    },
+    {
+      "_id": "req-art-list",
+      "colId": "fiecfy-col",
+      "containerId": "fld-artistas",
+      "name": "Listar Artistas (Paginado + Busca)",
+      "url": "{{base_url}}/api/artistas?nome=",
+      "method": "GET",
+      "headers": [{ "name": "Accept", "value": "application/json" }]
+    },
+    {
+      "_id": "req-art-show",
+      "colId": "fiecfy-col",
+      "containerId": "fld-artistas",
+      "name": "Exibir Artista por ID",
+      "url": "{{base_url}}/api/artistas/1",
+      "method": "GET",
+      "headers": [{ "name": "Accept", "value": "application/json" }]
+    },
+    {
+      "_id": "req-art-create",
+      "colId": "fiecfy-col",
+      "containerId": "fld-artistas",
+      "name": "Criar Artista",
+      "url": "{{base_url}}/api/artistas",
+      "method": "POST",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"Linkin Park\",\n  \"genero\": \"Rock Alternativo\",\n  \"biografia\": \"Banda formada na Califórnia.\"\n}"
+      }
+    },
+    {
+      "_id": "req-art-update",
+      "colId": "fiecfy-col",
+      "containerId": "fld-artistas",
+      "name": "Atualizar Artista",
+      "url": "{{base_url}}/api/artistas/1",
+      "method": "PUT",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"Linkin Park (Atualizado)\",\n  \"genero\": \"Nu Metal / Rock\"\n}"
+      }
+    },
+    {
+      "_id": "req-art-del",
+      "colId": "fiecfy-col",
+      "containerId": "fld-artistas",
+      "name": "Deletar Artista",
+      "url": "{{base_url}}/api/artistas/1",
+      "method": "DELETE",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ]
+    },
+    {
+      "_id": "req-alb-list",
+      "colId": "fiecfy-col",
+      "containerId": "fld-albuns",
+      "name": "Listar Álbuns (com Artista e Músicas)",
+      "url": "{{base_url}}/api/albuns",
+      "method": "GET",
+      "headers": [{ "name": "Accept", "value": "application/json" }]
+    },
+    {
+      "_id": "req-alb-show",
+      "colId": "fiecfy-col",
+      "containerId": "fld-albuns",
+      "name": "Exibir Álbum por ID",
+      "url": "{{base_url}}/api/albuns/1",
+      "method": "GET",
+      "headers": [{ "name": "Accept", "value": "application/json" }]
+    },
+    {
+      "_id": "req-alb-create",
+      "colId": "fiecfy-col",
+      "containerId": "fld-albuns",
+      "name": "Criar Álbum (Upload de Capa)",
+      "url": "{{base_url}}/api/albuns",
+      "method": "POST",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ],
+      "body": {
+        "type": "formdata",
+        "form": [
+          { "name": "artist_id", "value": "1" },
+          { "name": "titulo", "value": "Hybrid Theory" },
+          { "name": "ano_lancamento", "value": "2000" }
+        ],
+        "files": [{ "name": "capa", "value": "" }]
+      }
+    },
+    {
+      "_id": "req-alb-update",
+      "colId": "fiecfy-col",
+      "containerId": "fld-albuns",
+      "name": "Atualizar Álbum",
+      "url": "{{base_url}}/api/albuns/1",
+      "method": "PUT",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"titulo\": \"HYBRID THEORY (20TH ANNIVERSARY)\",\n  \"ano_lancamento\": 2020\n}"
+      }
+    },
+    {
+      "_id": "req-alb-del",
+      "colId": "fiecfy-col",
+      "containerId": "fld-albuns",
+      "name": "Deletar Álbum (Soft Delete)",
+      "url": "{{base_url}}/api/albuns/1",
+      "method": "DELETE",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ]
+    },
+    {
+      "_id": "req-mus-list",
+      "colId": "fiecfy-col",
+      "containerId": "fld-musicas",
+      "name": "Listar Músicas (Paginado 15 + Busca)",
+      "url": "{{base_url}}/api/musicas?nome=",
+      "method": "GET",
+      "headers": [{ "name": "Accept", "value": "application/json" }]
+    },
+    {
+      "_id": "req-mus-show",
+      "colId": "fiecfy-col",
+      "containerId": "fld-musicas",
+      "name": "Exibir Música por ID",
+      "url": "{{base_url}}/api/musicas/1",
+      "method": "GET",
+      "headers": [{ "name": "Accept", "value": "application/json" }]
+    },
+    {
+      "_id": "req-mus-create",
+      "colId": "fiecfy-col",
+      "containerId": "fld-musicas",
+      "name": "Criar Música (Upload MP3)",
+      "url": "{{base_url}}/api/musicas",
+      "method": "POST",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ],
+      "body": {
+        "type": "formdata",
+        "form": [
+          { "name": "album_id", "value": "1" },
+          { "name": "nome", "value": "In The End" },
+          { "name": "duracao_segundos", "value": "216" },
+          { "name": "numero_faixa", "value": "8" }
+        ],
+        "files": [{ "name": "arquivo_mp3", "value": "" }]
+      }
+    },
+    {
+      "_id": "req-mus-update",
+      "colId": "fiecfy-col",
+      "containerId": "fld-musicas",
+      "name": "Atualizar Música",
+      "url": "{{base_url}}/api/musicas/1",
+      "method": "PUT",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"In The End (Remastered)\",\n  \"duracao_segundos\": 216\n}"
+      }
+    },
+    {
+      "_id": "req-mus-del",
+      "colId": "fiecfy-col",
+      "containerId": "fld-musicas",
+      "name": "Deletar Música",
+      "url": "{{base_url}}/api/musicas/1",
+      "method": "DELETE",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ]
+    },
+    {
+      "_id": "req-pl-list",
+      "colId": "fiecfy-col",
+      "containerId": "fld-playlists",
+      "name": "Listar Playlists",
+      "url": "{{base_url}}/api/playlists",
+      "method": "GET",
+      "headers": [{ "name": "Accept", "value": "application/json" }]
+    },
+    {
+      "_id": "req-pl-show",
+      "colId": "fiecfy-col",
+      "containerId": "fld-playlists",
+      "name": "Exibir Playlist por ID (com Músicas)",
+      "url": "{{base_url}}/api/playlists/1",
+      "method": "GET",
+      "headers": [{ "name": "Accept", "value": "application/json" }]
+    },
+    {
+      "_id": "req-pl-create",
+      "colId": "fiecfy-col",
+      "containerId": "fld-playlists",
+      "name": "Criar Playlist",
+      "url": "{{base_url}}/api/playlists",
+      "method": "POST",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"Favoritas 2026\",\n  \"descricao\": \"Minhas melhores músicas\",\n  \"publica\": true\n}"
+      }
+    },
+    {
+      "_id": "req-pl-update",
+      "colId": "fiecfy-col",
+      "containerId": "fld-playlists",
+      "name": "Atualizar Playlist",
+      "url": "{{base_url}}/api/playlists/1",
+      "method": "PUT",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"Favoritas 2026 (Editada)\",\n  \"descricao\": \"Atualizada pelo dono\",\n  \"publica\": true\n}"
+      }
+    },
+    {
+      "_id": "req-pl-del",
+      "colId": "fiecfy-col",
+      "containerId": "fld-playlists",
+      "name": "Deletar Playlist",
+      "url": "{{base_url}}/api/playlists/1",
+      "method": "DELETE",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ]
+    },
+    {
+      "_id": "req-pl-add-song",
+      "colId": "fiecfy-col",
+      "containerId": "fld-playlists",
+      "name": "Adicionar Música na Playlist (N:M)",
+      "url": "{{base_url}}/api/playlists/1/musicas",
+      "method": "POST",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"song_id\": 1\n}"
+      }
+    },
+    {
+      "_id": "req-pl-rem-song",
+      "colId": "fiecfy-col",
+      "containerId": "fld-playlists",
+      "name": "Remover Música da Playlist (N:M)",
+      "url": "{{base_url}}/api/playlists/1/musicas/1",
+      "method": "DELETE",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ]
+    },
+    {
+      "_id": "req-deezer-search",
+      "colId": "fiecfy-col",
+      "containerId": "fld-deezer",
+      "name": "Buscar Músicas na Deezer",
+      "url": "{{base_url}}/api/deezer/buscar?q=linkin+park",
+      "method": "GET",
+      "headers": [{ "name": "Accept", "value": "application/json" }]
+    },
+    {
+      "_id": "req-deezer-import",
+      "colId": "fiecfy-col",
+      "containerId": "fld-deezer",
+      "name": "Importar Música da Deezer para MySQL",
+      "url": "{{base_url}}/api/deezer/importar",
+      "method": "POST",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"Numb\",\n  \"duracao\": 185,\n  \"audio_url\": \"https://cdns-preview-e.dzcdn.net/stream/exemplo.mp3\",\n  \"artista\": {\n    \"nome\": \"Linkin Park\",\n    \"foto_url\": \"https://e-cdns-images.dzcdn.net/images/artist/exemplo.jpg\"\n  },\n  \"album\": {\n    \"nome\": \"Meteora\",\n    \"capa_url\": \"https://e-cdns-images.dzcdn.net/images/cover/exemplo.jpg\"\n  }\n}"
+      }
+    }
+  ]
+}
