@@ -1,5 +1,7 @@
 <?php
 
+$_SERVER['HTTPS'] = 'on';
+
 use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
